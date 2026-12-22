@@ -190,7 +190,7 @@ footer .hand{font-size:22px}
 .fade.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.words,.scene{height:auto}.words .stick,.stage{position:relative;height:auto;min-height:100vh}.words span{opacity:1}.fade{opacity:1;transform:none}}
 @media(min-width:900px){.stage{--cx:64%;--cy:54%}.cap{top:50%;transform:translateY(-50%);right:auto;width:31%}.lab.k{left:auto;right:max(4vw,16px);bottom:auto;top:24vh}.lab.g{right:auto;left:40%;top:12vh;text-align:left}.cap b{max-width:none}}
-@media(max-width:899px){.ph2{width:min(30vh,46vw)}}
+@media(max-width:899px){.ph2{width:min(30vh,46vw)}.lab{font-size:20px}.lab.k{left:16px}.lab.g{right:16px}.lab.k::after{content:' ↓'}}
 
 /* creative extras */
 .circ{position:relative;display:inline-block;white-space:nowrap}
@@ -473,9 +473,9 @@ ListView.builder(
   <div class="vis" id="v-night" aria-hidden="true">
    <div class="moon"></div>
    <div class="slip" style="--r:-4deg">Order on its way</div>
-   <div class="slip red" style="--r:3deg">Weak signal, retrying…</div>
-   <div class="slip teal" style="--r:-2deg">Delivered, 2:14 am</div>
-   <div class="slip" style="--r:5deg">★ 4.4 · 1M+ downloads</div>
+   <div class="slip red" style="--r:3deg">No connection. Try again</div>
+   <div class="slip teal" style="--r:-2deg">Fixed in the next release</div>
+   <div class="slip" style="--r:5deg">“works smoothly now”</div>
   </div>
   <div class="zoomc" id="zoomc" aria-hidden="true"></div>
   <svg class="string" id="string" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path id="strp" d="M180 470 C420 560 640 120 1000 600" fill="none" stroke="#be779c" stroke-width="5"/></svg>
@@ -696,8 +696,8 @@ let PH={w:0,h:0};
 function fitPh(){const W=stage.clientWidth,H=stage.clientHeight,cap=stage.querySelector('.cap'),old=capt.textContent,sr=stage.getBoundingClientRect();let top=1e9,bot=0,rgt=0;
  CAPS.forEach(c=>{capt.textContent=c[1];const r=cap.getBoundingClientRect(),rb=capt.getBoundingClientRect();top=Math.min(top,r.top-sr.top);bot=Math.max(bot,r.bottom-sr.top);rgt=Math.max(rgt,rb.right-sr.left)});capt.textContent=old;
  let w,cx,cy;
- if(W>=900){w=Math.min(.34*H,.52*W,(H-48)/2);cx=Math.max(.64*W,rgt+40+w/2);if(cx+w/2>W-24){w=Math.max(120,W-24-rgt-40);cx=rgt+40+w/2}cy=.54*H;if(cy+w>H-16)cy=H-16-w;if(cy-w<70)cy=70+w}
- else{const w0=Math.min(.3*H,.46*W);w=Math.max(90,Math.min(w0,(H-bot-28-20)/2));cx=W/2;cy=bot+28+w}
+ if(W>=900){labK.style.top=labG.style.top='';w=Math.min(.34*H,.52*W,(H-48)/2);cx=Math.max(.64*W,rgt+40+w/2);if(cx+w/2>W-24){w=Math.max(120,W-24-rgt-40);cx=rgt+40+w/2}cy=.54*H;if(cy+w>H-16)cy=H-16-w;if(cy-w<70)cy=70+w}
+ else{const w0=Math.min(.3*H,.46*W);w=Math.max(90,Math.min(w0,(H-bot-52-20)/2));cx=W/2;cy=bot+52+w;labK.style.top=labG.style.top=(bot+8)+'px'}
  PH={w,h:2*w};stage.style.setProperty('--cy',cy+'px');stage.style.setProperty('--cx',cx+'px');ph2.style.width=w+'px'}
 addEventListener('resize',fitPh);
 function aiora(p){
@@ -721,7 +721,7 @@ function aiora(p){
   const sw=W>=900?.66:1;let x=sx/100*W*sw*(1+(1-a)*1.6),y=sy/100*H*(1+(1-a)*1.6),r=rot*(1+(1-a)*3),s=1,o=a;
   x=mix(x,0,b);y=mix(y,0,b);s=mix(1,.25,b);o=a*(1-seg(p,.54,.58));
   if(c2>0){o=keep?c2:1-c2*1.1;
-   if(keep){let kx,ky;if(W>=900){kx=.22*W;ky=(-.12+k*.16)*H}else{kx=-.5*W+64;ky=(-.04+k*.13)*H}x=mix(0,kx,c2);y=mix(0,ky,c2);s=mix(.25,.62,c2);r=mix(0,-6+k*5,c2)}
+   if(keep){let kx,ky;if(W>=900){kx=.22*W;ky=(-.12+k*.16)*H}else{kx=0;ky=PH.h*.1;o=1-c2}x=mix(0,kx,c2);y=mix(0,ky,c2);s=W>=900?mix(.25,.62,c2):mix(.25,.1,c2);r=W>=900?mix(0,-6+k*5,c2):0}
    else{x=mix(0,sx/100*W*sw,c2);y=mix(0,-.75*H,c2);s=mix(.25,.7,c2);r=rot*3*c2}}
   if(keep)k++;
   
@@ -815,7 +815,7 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.classList.add('
 
 
 /* ---- journey ---- */
-const CH=[[0, "> a mobile engineer.", "Hi, I'm Wiam.", "Anyone can ship an app now. Here's why you'd still call me."], [0.12, "## chapter one", "AI writes the code now.", "Pages of it, in seconds. Knowing a framework used to set you apart. Not anymore."], [0.27, "## so", "Code is cheap.", "<span class=\"mk\">Judgment isn't.</span>"], [0.37, "## the details", "The details are the product.", "The two pixels nobody asked about. The loading state. The layout that flips right to left. Users never name them, but they feel every one."], [0.5, "## the right call", "Simple, or dynamic?", "A hardcoded list or a config-driven screen? Now that building more is free, choosing what not to build is the skill."], [0.62, "## does it work?", "Shipping is the middle.", "I watch crash reports, reviews and how people really move through a screen, then fix what doesn't land. Evidence decides."], [0.74, "## production", "2:14 am. Weak signal.", "Real apps used by real people taught me where things break, and how to make them not."], [0.88, "## the proof", "Here's where I learned it.", "Follow the red string."]];
+const CH=[[0, "> a mobile engineer.", "Hi, I'm Wiam.", "Anyone can ship an app now. Here's why you'd still call me."], [0.12, "## chapter one", "AI writes the code now.", "Pages of it, in seconds. Knowing a framework used to set you apart. Not anymore."], [0.27, "## so", "Code is cheap.", "<span class=\"mk\">Judgment isn't.</span>"], [0.37, "## the details", "The details are the product.", "The two pixels nobody asked about. The loading state. The layout that flips right to left. Users never name them, but they feel every one."], [0.5, "## the right call", "Simple, or dynamic?", "A hardcoded list or a config-driven screen? Now that building more is free, choosing what not to build is the skill."], [0.62, "## does it work?", "Shipping is the middle.", "I watch crash reports, reviews and how people really move through a screen, then fix what doesn't land. Evidence decides."], [0.74, "## production", "Real users find every bug.", "Bad network, old phones, someone tapping twice while it loads. Shipping apps people use every day taught me where things break, and how to stop them from breaking."], [0.88, "## the proof", "Here's where I learned it.", "Follow the red string."]];
 const jy=document.getElementById('journey'),jst=document.getElementById('jstage'),jcap=document.getElementById('jcap'),js_=document.getElementById('js'),jh=document.getElementById('jh'),jb=document.getElementById('jb');
 const giantL=[...document.querySelectorAll('#giant i')],wfig=document.getElementById('wfig'),shs=[...document.querySelectorAll('.sht')],stamp=document.getElementById('stamp'),counter=document.getElementById('counter'),hint=document.getElementById('hint');
 const vD=document.getElementById('v-detail'),vC=document.getElementById('v-call'),vW=document.getElementById('v-work'),vN=document.getElementById('v-night'),slips=[...vN.querySelectorAll('.slip')],moon=vN.querySelector('.moon');
