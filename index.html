@@ -326,7 +326,7 @@ header.top .hi{margin-left:auto;background:#be779c;color:#efe4cc;border:2.5px so
 .wfig{position:absolute;left:0;bottom:-2vh;height:min(76vh,96vw);aspect-ratio:300/440;z-index:5;transform-origin:50% 100%;will-change:transform}
 .wfig svg{width:100%;height:100%}
 .hint{position:absolute;right:max(4vw,16px);bottom:18px;font-family:var(--hand);font-size:20px;margin:0;z-index:7}
-@media(max-width:759px){.jcap{width:auto;right:16px;top:76px}.vis{left:16px;right:16px;width:auto;top:auto;bottom:22vh;margin:0;max-width:420px;margin-left:auto}#v-detail,#v-call,#v-work{max-width:min(78vw,340px)}.wfig{height:min(56vh,110vw)}.stamp{left:55%;top:58%}.counter{top:auto;bottom:16px;right:16px}.moon{width:70px;height:70px}}
+@media(max-width:759px){.jcap{width:auto;right:16px;top:76px}.vis{left:16px;right:16px;width:auto;top:auto;bottom:22vh;margin:0;max-width:420px;margin-left:auto}#v-detail,#v-call,#v-work{max-width:min(78vw,340px)}.wfig{height:min(60svh,116vw);bottom:7svh}.giant{font-size:27vw;bottom:9svh;gap:2vw}.stamp{left:55%;top:58%}.counter{top:auto;bottom:16px;right:16px}.moon{width:70px;height:70px}}
 @media(prefers-reduced-motion:reduce){.journey{height:auto}.jstage{position:relative;min-height:100vh}}
 /* presto board + aiora + rest restyle */
 .stage2{background:#7fa5a2!important;color:var(--ink)!important}
@@ -850,7 +850,7 @@ function journey(p){
  const MT=ez(seg(p,.355,.39)),tx=vD.offsetLeft,ty=vD.offsetTop,tw=vD.offsetWidth,th=vD.offsetHeight;
  shs.forEach((el,i)=>{const t=ez(seg(p,.13+i*.011,.19+i*.011)),out=ez(seg(p,.35,.385));const [x,y]=SP[i];const r0=parseFloat(el.style.getPropertyValue('--r'))||0;
   const px=(mob?x-20:x)*W/100,py=mix(-H*.9,y*H/100+(mob?H*.26:0),t);
-  if(i===4){const sw=el.offsetWidth,sh=el.offsetHeight;el.style.zIndex=9;el.style.opacity=t*(1-seg(p,.39,.4));el.style.transformOrigin='0 0';
+  if(i===4){const sw=el.offsetWidth,sh=el.offsetHeight;el.firstChild.style.opacity=1-cl(MT/.2);el.style.zIndex=9;el.style.opacity=t*(1-seg(p,.39,.4));el.style.transformOrigin='0 0';
    el.style.transform=`translate(${mix(px,tx,MT)}px,${mix(py,ty,MT)}px) rotate(${mix(r0,0,MT)}deg) scale(${mix(1,tw/sw,MT)},${mix(1,th/sh,MT)})`}
   else{el.style.opacity=t;el.style.transform=`translate(${px-out*W*1.1}px,${py+out*H*.3}px) rotate(${r0-out*70}deg)`}});
  counter.style.opacity=win(p,.14,.27);counter.textContent='lines generated: '+Math.round(12480*seg(p,.13,.25)).toLocaleString('en');
