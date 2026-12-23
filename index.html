@@ -279,7 +279,7 @@ body:after{content:"";position:fixed;top:0;left:0;right:0;height:100lvh;pointer-
 h1,h2,h3{font-family:'Archivo Black',Rubik,sans-serif;font-weight:400;letter-spacing:-.01em}
 header.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);background:none;pointer-events:none}
 header.top a,header.top span{pointer-events:auto}
-@media(max-width:759px) and (prefers-reduced-motion:no-preference){.scene{height:575vh}#aiora.feat{position:relative;z-index:9;margin-top:-55svh;background:var(--paper)}#work{position:relative;z-index:7;margin-top:-55svh;background:var(--paper);box-shadow:0 -14px 0 var(--paper)}header.top::before{content:'';position:absolute;inset:0 0 -18px;z-index:-1;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}}
+@media(max-width:759px) and (prefers-reduced-motion:no-preference){.scene{height:575vh}#aiora.feat{position:relative;z-index:9;margin-top:-55svh;background:var(--paper)}#work{position:relative;z-index:7;margin-top:-55svh;background:var(--paper);box-shadow:0 -14px 0 var(--paper)}}
 header.top .logo{background:var(--paper);color:var(--ink);padding:4px 12px;border:2.5px solid var(--ink);font-family:var(--hand);font-size:22px;transform:rotate(-2deg)}
 header.top .logo b{color:#be779c}
 header.top .now{font-family:var(--hand);font-size:17px;background:var(--paper);padding:2px 8px;border:2px solid var(--ink);margin:0;color:var(--ink)}
@@ -347,7 +347,7 @@ header.top .hi{margin-left:auto;background:#be779c;color:#efe4cc;border:2.5px so
 .sheet{border-radius:0!important;box-shadow:10px 10px 0 #be779c!important}
 .contact{background:#be779c!important}
 .toy{border-radius:0!important;box-shadow:6px 6px 0 var(--ink)}
-.toy{background:#121010!important;color:#efe4cc}.toy h3{color:#dba3c0}.toy>p{color:#d8ccb4!important}.toy>*:not(ul):not(.items):not([class*=card]){color:inherit}.toy h3{color:#dba3c0!important}
+.toy{background:#b46f6a!important;color:#efe4cc}.toy h3{color:#141112}.toy>p{color:#f4ecdc!important}.toy>*:not(ul):not(.items):not([class*=card]){color:inherit}.toy h3{color:#141112!important}
 .n{border-radius:0!important}
 .cdot{border-radius:0!important;background:#be779c!important;transform-origin:center}
 
@@ -551,7 +551,7 @@ ListView.builder(
   
   <div>
    <p>A productivity and wellbeing app built in Flutter. Empty your head into a mind dump, sort each thought into keep it or let it go, then start a focus session that follows you onto the lock screen. An AI-made schedule helps plan the day, and ambient sounds keep you company while you work.</p>
-   <ul class="chips" id="chips"></ul>
+   
    <div class="links"><a class="btn dark" href="https://aioraspace.com">aioraspace.com</a></div>
    <div class="toy" id="toy">
     <h3>Try a tiny mind dump</h3>
@@ -657,7 +657,7 @@ const work=[
 ];
 document.getElementById('grid').innerHTML=work.map(w=>`<div class="card"><div class="thumb"><svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[w.a]}</svg></div><h3>${w.t}</h3><p><span class="tag">${w.y}</span> · ${w.k}</p></div>`).join('');
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-document.getElementById('chips').innerHTML=li(['Flutter','Mind dump & triage','Focus sessions on the lock screen','iOS & Android widgets','AI schedule','Ambient sounds','Shareable cards','Kotlin backend']);
+
 
 const seed=['Reply to that email from Tuesday','Try that new Flutter animation','Buy oat milk','What if the app had a night mode garden?','Fix the widget padding on small iPhones','Call grandma'];
 let left=[],kept=0,gone=0;
