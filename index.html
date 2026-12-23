@@ -278,6 +278,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;back
 h1,h2,h3{font-family:'Archivo Black',Rubik,sans-serif;font-weight:400;letter-spacing:-.01em}
 header.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);background:none;pointer-events:none}
 header.top a,header.top span{pointer-events:auto}
+@media(max-width:759px) and (prefers-reduced-motion:no-preference){.scene{height:575vh}#aiora.feat{position:relative;z-index:9;margin-top:-55svh;background:var(--paper)}#work{position:relative;z-index:7;margin-top:-55svh;background:var(--paper);box-shadow:0 -14px 0 var(--paper)}header.top::before{content:'';position:absolute;inset:0 0 -18px;z-index:-1;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}}
 header.top .logo{background:var(--paper);color:var(--ink);padding:4px 12px;border:2.5px solid var(--ink);font-family:var(--hand);font-size:22px;transform:rotate(-2deg)}
 header.top .logo b{color:#be779c}
 header.top .now{font-family:var(--hand);font-size:17px;background:var(--paper);padding:2px 8px;border:2px solid var(--ink);margin:0;color:var(--ink)}
@@ -326,7 +327,7 @@ header.top .hi{margin-left:auto;background:#be779c;color:#efe4cc;border:2.5px so
 .wfig{position:absolute;left:0;bottom:-2vh;height:min(76vh,96vw);aspect-ratio:300/440;z-index:5;transform-origin:50% 100%;will-change:transform}
 .wfig svg{width:100%;height:100%}
 .hint{position:absolute;right:max(4vw,16px);bottom:18px;font-family:var(--hand);font-size:20px;margin:0;z-index:7}
-@media(max-width:759px){.jcap{width:auto;right:16px;top:76px}.vis{left:16px;right:16px;width:auto;top:auto;bottom:22vh;margin:0;max-width:420px;margin-left:auto}#v-detail,#v-call,#v-work{max-width:min(78vw,340px)}.wfig{height:min(62svh,118vw);bottom:-1px}.giant{font-size:27vw;bottom:-2vh;gap:2vw}.hint{bottom:calc(18px + var(--bar))}#bgc>.bs:first-child{width:72px!important;height:74px!important;top:max(30%,240px)!important}.counter{bottom:calc(16px + var(--bar))!important}.stamp{left:55%;top:58%}.counter{top:auto;bottom:16px;right:16px}.moon{width:70px;height:70px}}
+@media(max-width:759px){.jcap{width:auto;right:16px;top:76px}.vis{left:16px;right:16px;width:auto;top:auto;bottom:22vh;margin:0;max-width:420px;margin-left:auto}#v-detail,#v-call,#v-work{max-width:min(68vw,300px,38svh)}.vis{bottom:max(27svh,190px)}.wfig{height:min(62svh,118vw);bottom:-1px}.giant{font-size:27vw;bottom:-2vh;gap:2vw}.hint{bottom:calc(18px + var(--bar))}#bgc>.bs:first-child{width:72px!important;height:74px!important;top:max(30%,240px)!important}.counter{bottom:calc(16px + var(--bar))!important}.stamp{left:55%;top:58%}.counter{top:auto;bottom:16px;right:16px}.moon{width:70px;height:70px}}
 @media(prefers-reduced-motion:reduce){.journey{height:auto}.jstage{position:relative;min-height:100vh}}
 /* presto board + aiora + rest restyle */
 .stage2{background:#7fa5a2!important;color:var(--ink)!important}
@@ -734,7 +735,7 @@ function aiora(p){
   ph2.style.transformOrigin='50% 50.25%';ph2.style.zIndex=zm>0?8:2;
   ph2.style.transform=`translate(-50%,-50%) perspective(${PH.h*1.6}px) translateY(${tilt*(1-zz)*PH.h*.18}px) rotateX(${ang}deg) scale(${sc})`;
   {const scr=document.getElementById('scr'),swp=PH.w*.84*sc,cw=scr.firstElementChild.offsetWidth,k=Math.min(1,swp*.8/cw),cxp=parseFloat(stage.style.getPropertyValue('--cx'))||W/2,cyp=parseFloat(stage.style.getPropertyValue('--cy'))||H/2,ox=mix(cxp,W/2,zz),oy=mix(cyp,H/2,zz);
-   scr.style.opacity=seg(p,.945,.962);scr.style.transform=`translate(${ox-W/2}px,${oy-H/2}px) scale(${k})`}
+   scr.style.opacity=seg(p,.945,.962);const lift=W<760?ez(seg(p,.968,1))*Math.max(0,H/2-90-scr.firstElementChild.offsetHeight*k/2):0;scr.style.transform=`translate(${ox-W/2}px,${oy-H/2-lift}px) scale(${k})`}
   const hide=1-tilt;stage.querySelector('.cap').style.opacity=hide;labK.style.opacity=seg(p,.7,.78)*hide;tns.style.opacity=hide;document.querySelector('.mark').style.opacity=(1-.75*seg(p,.16,.26))*hide}
  const f=seg(p,.8,.87);ring.style.strokeDashoffset=389.6*(1-f);
  const sec=Math.round(1500*(1-f));clock.textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
@@ -882,8 +883,8 @@ const CXP=[['Tablex',2026,'A Flutter app from 2026.'],['Gallat Alwadi',2026,'A F
 const CXD=[[470,150],[640,110],[800,190],[900,330],[880,500],[740,590],[560,610],[400,545],[330,420],[420,300]],CXM=[[90,370],[240,330],[330,410],[310,520],[110,560],[230,630],[340,720],[150,780],[60,690],[60,470]];
 let CX={pts:[],m:false,VW:1000,VH:700,L:1,c:[500,380]};
 function cxLayout(){const m=innerWidth<760,VW=m?400:1000,VH=m?820:700,P=m?CXM:CXD;cxsv.setAttribute('viewBox',`0 0 ${VW} ${VH}`);cxsv.setAttribute('preserveAspectRatio','xMidYMid meet');
- const c=m?[200,560]:[620,360];
- cxst.innerHTML=P.map(([x,y],i)=>`<g class="cxs1" data-i="${i}" tabindex="0" role="button" aria-label="${CXP[i][0]}, ${CXP[i][1]}" transform="translate(${x} ${y})"><g class="cxg"><path d="M0 -1 C.1 -.27 .27 -.1 1 0 C.27 .1 .1 .27 0 1 C-.1 .27 -.27 .1 -1 0 C-.27 -.1 -.1 -.27 0 -1Z" transform="scale(20)" fill="#efe4cc" stroke="#121010" stroke-width=".08"/><circle r="30" fill="transparent"/><text y="${y>c[1]?40:-28}" text-anchor="middle">${CXP[i][0]}</text><text class="yr" y="${y>c[1]?56:-12}" text-anchor="middle">${CXP[i][1]}</text></g></g>`).join('');
+ const c=m?[200,560]:[620,360],A=x=>m&&x>260?'text-anchor="end" x="18"':m&&x<100?'text-anchor="start" x="-18"':'text-anchor="middle"';
+ cxst.innerHTML=P.map(([x,y],i)=>`<g class="cxs1" data-i="${i}" tabindex="0" role="button" aria-label="${CXP[i][0]}, ${CXP[i][1]}" transform="translate(${x} ${y})"><g class="cxg"><path d="M0 -1 C.1 -.27 .27 -.1 1 0 C.27 .1 .1 .27 0 1 C-.1 .27 -.27 .1 -1 0 C-.27 -.1 -.1 -.27 0 -1Z" transform="scale(20)" fill="#efe4cc" stroke="#121010" stroke-width=".08"/><circle r="30" fill="transparent"/><text y="${y>c[1]?40:-28}" ${A(x)}>${CXP[i][0]}</text><text class="yr" y="${y>c[1]?56:-12}" ${A(x)}>${CXP[i][1]}</text></g></g>`).join('');
  const d=P.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join(' ')+'Z';
  cxl.innerHTML=`<path id="cxpath" d="${d}" fill="none" stroke="#be779c" stroke-width="2.5" stroke-dasharray="1"/>`+P.map(([x,y])=>`<path d="M${c[0]} ${c[1]} L${x} ${y}" stroke="#efe4cc" stroke-width="1.2" stroke-dasharray="3 7" opacity="0" fill="none"/>`).join('');
  const pp=document.getElementById('cxpath');CX={m,VW,VH,c,L:pp.getTotalLength()};pp.style.strokeDasharray=CX.L;
@@ -905,7 +906,7 @@ function more(p){
  cxst.style.pointerEvents=p>.3?'auto':'none';if(p<.3)cxcard.hidden=true;
 }
 let ticking=false;
-function tick(){ticking=false;journey(prog(jy));aiora(prog(scene));{const q=prog(st2);presto(cl(q/.667));more(cl((q-.667)/.333))}}
+function tick(){ticking=false;journey(prog(jy));aiora(innerWidth<760?cl(prog(scene)/.88):prog(scene));{const q=prog(st2);presto(cl(q/.667));more(cl((q-.667)/.333))}}
 if(RM){journey(.45);aiora(.74);presto(1);more(1)}
 else{document.fonts&&document.fonts.ready.then(()=>{fitPh();tick()});addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(tick)}},{passive:true});addEventListener('resize',tick);tick()}
 /* fade-ins + current section label */
