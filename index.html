@@ -409,6 +409,26 @@ header.top .hi{margin-left:auto;background:#be779c;color:#efe4cc;border:2.5px so
 #about.pinned{min-height:100vh;min-height:100svh;position:relative;z-index:8;margin-top:-100vh;margin-top:-100svh;background:linear-gradient(transparent 100svh,var(--black) 100svh)}
 .pinned .sheet:before,.pinned .sheet:after{transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .16s}.pinned .sheet:after{transition-delay:.09s}
 .pinned .sheet:not(.taped):before{opacity:0;transform:translateY(-34px) rotate(-16deg) scale(1.3)}.pinned .sheet:not(.taped):after{opacity:0;transform:translateY(-34px) rotate(18deg) scale(1.3)}
+/* letter: the WIAM.md page folds into an envelope that says hello */
+#hello{position:relative}#contact{position:absolute;inset:auto 0 0;height:min(100%,100vh);height:min(100%,100svh);pointer-events:none}
+.env{position:relative;width:clamp(150px,min(25vw,34vh),300px);aspect-ratio:3/2;margin:0 auto clamp(20px,4vh,40px);background:#efe4cc;border:3px solid #121010;box-shadow:6px 6px 0 #121010;transform:rotate(-3deg)}
+.env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#121010;stroke-width:3;stroke-linejoin:round}
+.env #flap{fill:#e2d3b4}
+.seal{position:absolute;left:50%;top:60%;width:22%;aspect-ratio:1;margin:-11% 0 0 -11%;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:var(--string);color:#efe4cc;display:grid;place-items:center;font:clamp(16px,2vw,26px)/1 'Permanent Marker',cursive;transform:rotate(-8deg);transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .12s}
+.env:not(.sealed) .seal{opacity:0;transform:rotate(20deg) scale(2)}
+.cpink,.cstr,.lpage{display:none}
+#about.pinned.solid{background:var(--black)}
+#about.held{position:sticky;z-index:8}
+footer{position:relative;z-index:10}
+#hello.pin{margin-bottom:calc(-1*var(--foot));height:260vh;height:260lvh;margin-top:-100vh;margin-top:-100lvh;padding-block:0;z-index:9;background:none!important;pointer-events:none}
+.pin .lstage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;margin-inline:calc(-1*max(5vw,16px))}
+.pin .lstage>.wrap{position:relative;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 max(5vw,16px) var(--foot)}
+.pin .lstage>.wrap>*{flex:none}
+.pin .cpink,.pin .cstr{display:block;position:absolute;inset:0;width:100%;height:100%}
+.pin .cpink{background:#be779c;clip-path:circle(0)}
+.cstr path{fill:none;stroke:var(--string);stroke-width:5}
+.pin .lpage{display:block;position:absolute;left:0;top:0;text-align:left;background:#efe4cc;border:0 solid #121010;visibility:hidden;will-change:transform}
+.lpage .sheet{margin:0;max-width:none;transform-origin:0 0;background:none;box-shadow:none!important}
 .kicker,.tag,.mnote,.pxc small,.cxcard small,.ttag b,.pxnote i,.counter{color:var(--blush-ink)}
 .pxt2{fill:var(--blush-ink)}
 .cap small{color:var(--kick,var(--blush-ink))}
@@ -674,8 +694,12 @@ ListView.builder(
 </section>
 
 
-<section class="band contact" id="contact" data-label="say hi">
+<section class="band contact" id="hello">
+ <span id="contact" data-label="say hi"></span>
+ <div class="lstage" id="lstage">
+ <div class="cpink" id="cpink" aria-hidden="true"></div><svg class="cstr" aria-hidden="true"><path id="cstr"/></svg>
  <div class="wrap">
+  <div class="env sealed" id="env" aria-hidden="true"><svg viewBox="0 0 300 200" preserveAspectRatio="none"><path id="folds" d="M0 200 L122 98 M300 200 L178 98"/><path id="flap" d="M0 0 L150 122 L300 0Z"/></svg><span class="seal">w.</span></div>
   <span class="opn">open to interesting projects</span>
   <h2>Say hello</h2>
   <p>Got an interesting project? Write a line and I'll get back to you.</p>
@@ -684,6 +708,8 @@ ListView.builder(
    <button class="btn dark" id="copy" type="button">Copy email</button>
   </div>
   <div class="socials"><a href="https://github.com/weaamokok">GitHub</a><a href="https://aioraspace.com">Aiora</a></div>
+ </div>
+ <div class="lpage" id="lpage" aria-hidden="true" inert></div>
  </div>
 </section>
 </main>
@@ -1009,14 +1035,52 @@ function handoff(p){
  hpage.style.transform=`translate(${mix(a.x,b.x,g)-w/2}px,${top}px) rotate(${mix(-1.2,-.6,g)-Math.sin(Math.PI*land)*3}deg)`;
  hpage.style.boxShadow=`${mix(6,10,g)}px ${mix(6,10,g)}px 0 color-mix(in srgb,#be779c ${Math.round(g*100)}%,#121010)`;
  hart.style.opacity=1-seg(t,.2,.5);hname.style.opacity=seg(t,.45,.7);
- sheet.style.opacity=seg(t,.88,.98);sheet.classList.toggle('taped',done)}
+ sheet.style.opacity=seg(t,.88,.98);sheet.classList.toggle('taped',done);aboutEl.classList.toggle('solid',done)}
+
+/* ---- letter: the WIAM.md page folds into the envelope above "Say hello" ---- */
+const hello=document.getElementById('hello'),lstage=document.getElementById('lstage'),cpink=document.getElementById('cpink'),cstr=document.getElementById('cstr'),env=document.getElementById('env'),lpage=document.getElementById('lpage'),flap=document.getElementById('flap'),folds=document.getElementById('folds');
+const cwrap=lstage.querySelector('.wrap'),lines=[...cwrap.children].slice(1),lcopy=sheet.cloneNode(true);
+lcopy.classList.add('taped');lpage.append(lcopy);
+// when each part of the scene plays, as a share of its scroll
+const LT={spread:[.12,.52],shrink:[.12,.6],fold:[.6,.7],seal:.7,string:[.62,.86],lines:[.64,.8],step:.03};
+function fitLetter(){
+ hello.classList.remove('pin');
+ // the footer slides over the foot of the scene, so the letter keeps clear of it
+ const foot=document.querySelector('footer').offsetHeight;hello.style.setProperty('--foot',foot+'px');
+ const need=[...cwrap.children].reduce((h,e)=>{const c=getComputedStyle(e);return h+e.offsetHeight+parseFloat(c.marginTop)+parseFloat(c.marginBottom)},24+foot);
+ const on=!RM&&need<=innerHeight;
+ hello.classList.toggle('pin',on);aboutEl.classList.toggle('held',on);
+ // the page stops with its last line in view and waits there to be folded
+ aboutEl.style.top=on?Math.min(0,lstage.clientHeight-aboutEl.offsetHeight)+'px':'';
+ if(on){cstr.dataset.w='';return}
+ sheet.style.visibility=env.style.visibility=folds.style.opacity='';flap.removeAttribute('transform');env.classList.add('sealed');lines.forEach(e=>e.style.opacity=e.style.translate='')}
+function letter(p){
+ if(!hello.classList.contains('pin'))return;
+ const at=k=>seg(p,...LT[k]),t=at('shrink'),g=ez(t),st=lstage.getBoundingClientRect(),W=st.width,H=st.height;
+ const box=el=>{const q=el.getBoundingClientRect();return{x:q.left+q.width/2-st.left,y:q.top+q.height/2-st.top,w:el.offsetWidth,h:el.offsetHeight}};
+ const a=box(sheet),b=box(env),fly=t>0&&t<1,x=mix(a.x,b.x,g),y=mix(a.y,b.y,g),w=mix(a.w,b.w,g),h=mix(a.h,b.h,g);
+ sheet.style.visibility=t>0?'hidden':'';lpage.style.visibility=fly?'visible':'hidden';env.style.visibility=t>=1?'visible':'hidden';
+ if(fly){
+  lpage.style.width=w+'px';lpage.style.height=h+'px';lpage.style.borderWidth=mix(0,3,g)+'px';
+  lpage.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotate(${mix(-.6,-3,g)+Math.sin(Math.PI*t)*4}deg)`;
+  lpage.style.boxShadow=`${mix(10,6,g)}px ${mix(10,6,g)}px 0 color-mix(in srgb,#121010 ${Math.round(g*100)}%,#be779c)`;
+  lcopy.style.width=a.w+'px';lcopy.style.transform=`scale(${w/a.w},${h/a.h})`;lcopy.style.opacity=1-seg(t,.25,.6)}
+ const cy=Math.min(y,H);cpink.style.clipPath=`circle(${ez(at('spread'))*Math.hypot(Math.max(x,W-x),Math.max(cy,H-cy))}px at ${x}px ${cy}px)`;
+ const f=ez(at('fold'));flap.setAttribute('transform',`scale(1 ${f})`);folds.style.opacity=f;env.classList.toggle('sealed',p>=LT.seal);
+ const key=W+'x'+H;if(cstr.dataset.w!==key){cstr.dataset.w=key;cstr.setAttribute('d',`M-10 ${b.y-H*.13} Q${b.x*.55} ${b.y+H*.03} ${b.x} ${b.y} T${W+10} ${b.y-H*.1}`);cstr.style.strokeDasharray=cstr.getTotalLength()}
+ cstr.style.strokeDashoffset=parseFloat(cstr.style.strokeDasharray)*(1-at('string'));
+ lines.forEach((e,i)=>{const [s0,s1]=LT.lines,k=ez(seg(p,s0+i*LT.step,s1+i*LT.step));e.style.opacity=k;e.style.translate=`0 ${(1-k)*36}px`});
+ cwrap.style.pointerEvents=p>LT.lines[1]?'auto':'none'}
+// tabbing to a link that has not arrived yet brings the scene to its end
+lstage.addEventListener('focusin',()=>{if(hello.classList.contains('pin')&&hello.getBoundingClientRect().bottom>innerHeight*1.2)document.getElementById('contact').scrollIntoView()});
 
 /* ---- scheduler: a scene redraws only when its own progress moves ---- */
 const scenes=[
  {el:jy,stage:jst,draw:journey},
  {el:scene,stage,draw:p=>aiora(innerWidth<760?cl(p/.88):p)},
  {el:st2,stage:pxs,draw:q=>{presto(cl(q/.667));more(cl((q-.667)/.333));label(st2,q>.7?'more work':'presto')}},
- {el:workEl,stage:hstage,draw:handoff}];
+ {el:workEl,stage:hstage,draw:handoff},
+ {el:hello,stage:lstage,draw:letter}];
 const wheel=matchMedia('(pointer:fine)').matches;
 let ticking=false,eased=scrollY,lastY=scrollY;
 function tick(){ticking=false;
@@ -1031,18 +1095,20 @@ const now=document.getElementById('now'),top_=document.querySelector('header.top
 let here=null;
 const nameHere=()=>{now.textContent=here&&here.dataset.label?'/ '+here.dataset.label:''};
 function label(el,text){if(el.dataset.label!==text){el.dataset.label=text;if(el===here)nameHere()}}
-const settle=fn=>document.fonts?document.fonts.ready.then(()=>{fitPh();placeVis();layString();fitHandoff();pxLayout(true);cxLayout(true);fn()}):fn();
+const settle=fn=>document.fonts?document.fonts.ready.then(()=>{fitPh();placeVis();layString();fitHandoff();fitLetter();pxLayout(true);cxLayout(true);fn()}):fn();
 if(RM){
  st2.append(cxs);
  jy.insertAdjacentHTML('beforeend',`<div class="told">${CH.slice(1,-1).map(c=>`<div><h2>${c[2]}</h2><p>${c[3]}</p></div>`).join('')}</div>`);
  still();settle(still);addEventListener('resize',still)}
-else{fitHandoff();tick();settle(redraw);addEventListener('resize',()=>{fitHandoff();redraw()});
- addEventListener('scroll',()=>{queue();const d=scrollY-lastY;if(Math.abs(d)>6){top_.classList.toggle('away',d>0&&!!here&&here.classList.contains('band'));lastY=scrollY}},{passive:true})}
+else{fitHandoff();fitLetter();tick();settle(redraw);addEventListener('resize',()=>{fitHandoff();fitLetter();redraw()});
+ addEventListener('scroll',()=>{queue();const d=scrollY-lastY;if(Math.abs(d)>6){top_.classList.toggle('away',d>0&&!!here&&!!here.closest('.band'));lastY=scrollY}},{passive:true})}
 /* fade-ins */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in')}}),{threshold:.15});
-document.querySelectorAll('.card,.toy,.earlier,.contact h2').forEach(el=>{el.classList.add('fade');io.observe(el)});
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){here=e.target;nameHere();if(!here.classList.contains('band'))top_.classList.remove('away')}}),{rootMargin:'-50% 0px -50% 0px'});
-document.querySelectorAll('[data-label]').forEach(el=>io2.observe(el));
+document.querySelectorAll('.card,.toy,.earlier').forEach(el=>{el.classList.add('fade');io.observe(el)});
+// scenes overlap at the handoffs: the later one on screen gives the name
+const named=[...document.querySelectorAll('[data-label]')],onNow=new Set();
+const io2=new IntersectionObserver(es=>{es.forEach(e=>onNow[e.isIntersecting?'add':'delete'](e.target));const last=named.filter(el=>onNow.has(el)).pop();if(last&&last!==here){here=last;nameHere();if(!here.closest('.band'))top_.classList.remove('away')}},{rootMargin:'-50% 0px -50% 0px'});
+named.forEach(el=>io2.observe(el));
 
 const btn=document.getElementById('copy');
 btn.addEventListener('click',async()=>{
