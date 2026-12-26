@@ -1,0 +1,518 @@
+/* The story: one tall section whose stage stays on screen while you scroll. */
+
+.story {
+  height: 1500vh;
+  position: relative;
+}
+
+.story-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* opening: the big name, the intro and the caption */
+.big-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3vh;
+  display: flex;
+  justify-content: center;
+  gap: 1vw;
+  font-family: var(--display);
+  font-size: clamp(130px, 30vw, 440px);
+  line-height: 0.8;
+  pointer-events: none;
+}
+
+.big-name i {
+  font-style: normal;
+  display: inline-block;
+  color: var(--ink);
+  will-change: transform;
+}
+
+.big-name i:nth-child(2) {
+  color: var(--pink);
+}
+
+.big-name i:nth-child(3) {
+  color: var(--teal);
+}
+
+.story-caption {
+  position: absolute;
+  left: max(4vw, 16px);
+  top: clamp(80px, 13vh, 130px);
+  width: min(560px, 44vw);
+  z-index: 6;
+}
+
+.story-kicker {
+  margin: 0 0 10px;
+  font: 15px/1.4 var(--code);
+  color: #2f2927;
+}
+
+.story-caption h1 {
+  font-size: clamp(34px, 4.6vw, 64px);
+  line-height: 1;
+  margin: 0;
+}
+
+.story-body {
+  font-size: clamp(16px, 1.35vw, 19px);
+  max-width: 30em;
+  margin: 14px 0 0;
+}
+
+.scrawl {
+  font-family: var(--marker);
+  font-size: clamp(40px, 5vw, 72px);
+  display: inline-block;
+  transform: rotate(-3deg);
+  line-height: 1.1;
+  color: #4b7673;
+}
+
+.story-stage.dark .story-caption,
+.story-stage.dark .story-kicker {
+  color: var(--cream);
+}
+
+/* "AI writes the code now": sheets of code pile up and get stamped */
+.line-counter {
+  position: absolute;
+  right: max(4vw, 16px);
+  top: clamp(80px, 13vh, 130px);
+  font-family: var(--marker);
+  opacity: 0;
+  z-index: 7;
+  color: var(--pink-ink);
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  padding: 3px 12px 4px;
+  font-size: clamp(16px, 1.6vw, 24px);
+}
+
+.code-sheets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.code-sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(150px, 18vw, 250px);
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  padding: 10px 12px;
+  box-shadow: 5px 5px 0 rgba(18, 16, 16, 0.85);
+  opacity: 0;
+  clip-path: polygon(0 2%, 8% 0, 22% 2%, 40% 0, 58% 2%, 76% 0, 92% 2%, 100% 0, 100% 98%, 86% 100%, 70% 98%, 50% 100%, 30% 97%, 12% 100%, 0 98%);
+}
+
+.code-sheet:nth-child(3n) {
+  background: var(--kraft);
+}
+
+.code-sheet:nth-child(4n) {
+  background: var(--teal);
+}
+
+.code-sheet:nth-child(5n) {
+  background: var(--gold);
+}
+
+.code-sheet pre {
+  margin: 0;
+  font: clamp(9px, 0.85vw, 12px)/1.45 var(--code);
+  white-space: pre;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.cheap-stamp {
+  position: absolute;
+  left: 62%;
+  top: 46%;
+  z-index: 8;
+  font-family: var(--display);
+  font-size: clamp(56px, 9vw, 130px);
+  color: var(--pink);
+  border: 8px solid var(--pink);
+  padding: 2px 28px;
+  opacity: 0;
+  letter-spacing: 0.04em;
+  background: rgba(239, 228, 204, 0.55);
+}
+
+/* the cards beside the caption */
+.exhibit {
+  position: absolute;
+  right: max(4vw, 16px);
+  top: 50%;
+  margin-top: -22vh;
+  width: min(42vw, 480px);
+  opacity: 0;
+  z-index: 5;
+}
+
+.exhibit svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.paper-card {
+  background: var(--kraft);
+  border: 3px solid var(--ink);
+  padding: 18px;
+  box-shadow: 8px 8px 0 var(--ink);
+  clip-path: polygon(0 1%, 10% 0, 30% 2%, 55% 0, 80% 1.5%, 100% 0, 99% 30%, 100% 60%, 99% 100%, 70% 98.5%, 40% 100%, 15% 98%, 0 100%, 1% 60%);
+}
+
+.paper-card.graph-paper {
+  background-color: var(--cream);
+  background-image: linear-gradient(rgba(18, 16, 16, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 16, 16, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+#detail-card {
+  z-index: 3;
+}
+
+#night-slips {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.moon {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: inset -22px -10px 0 #d8caa8;
+  justify-self: end;
+  margin-bottom: 10px;
+}
+
+.slip {
+  background: var(--cream);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  padding: 12px 18px;
+  font-family: var(--marker);
+  font-size: clamp(17px, 1.6vw, 22px);
+  box-shadow: 5px 5px 0 rgba(239, 228, 204, 0.35);
+  opacity: 0;
+}
+
+.slip.pink {
+  background: var(--pink);
+  color: var(--cream);
+}
+
+.slip.teal {
+  background: var(--teal);
+}
+
+.slip:nth-child(odd) {
+  margin-left: 12%;
+}
+
+.story-caption h1 .word {
+  opacity: 0.12;
+  transition: opacity 0.25s;
+}
+
+.story-caption h1 .word.on {
+  opacity: 1;
+}
+
+/* the avatar on the detail card grows until it fills the screen */
+.zoom-circle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--teal);
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.red-string {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Wiam */
+.portrait {
+  position: absolute;
+  left: 0;
+  bottom: -2vh;
+  height: min(76vh, 96vw);
+  aspect-ratio: 300/440;
+  z-index: 5;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  /* where the story starts, so the first paint is right before any script runs */
+  transform: translateX(calc(50vw - 50%));
+}
+
+.portrait svg {
+  width: 100%;
+  height: 100%;
+}
+
+.story-intro {
+  display: none;
+}
+
+.scroll-hint {
+  position: absolute;
+  right: max(4vw, 16px);
+  bottom: 18px;
+  font-family: var(--marker);
+  font-size: 20px;
+  margin: 0;
+  z-index: 7;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  padding: 3px 12px 4px;
+  color: var(--ink);
+  transform: rotate(-2deg);
+}
+
+.story-kicker:empty {
+  display: none;
+}
+
+.story-role {
+  margin: 14px 0 0;
+}
+
+#story-string {
+  stroke: var(--string-red);
+}
+
+@media (max-width: 759px) {
+  .story-stage {
+    background: transparent;
+  }
+
+  /* the opening colour, so nothing flashes before the script takes over */
+  #story {
+    background-color: var(--clay);
+  }
+
+  .story-caption {
+    width: auto;
+    right: 16px;
+    top: 76px;
+  }
+
+  .exhibit {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: auto;
+    margin: 0 0 0 auto;
+    max-width: 420px;
+    bottom: max(27svh, 190px);
+  }
+
+  #detail-card,
+  #seesaw-card,
+  #chart-card {
+    max-width: min(68vw, 300px, 38svh);
+  }
+
+  .portrait {
+    height: min(58svh, 118vw, calc(100lvh - var(--bar) - 150px - 1.6 * min(38vw, 19svh)));
+    bottom: -1px;
+  }
+
+  .big-name {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    left: 10px;
+    right: auto;
+    width: 92vw;
+    top: 96px;
+    bottom: auto;
+    font-size: min(38vw, 19svh);
+    gap: 0;
+    letter-spacing: -0.04em;
+  }
+
+  .big-name i,
+  .big-name i:nth-child(2) {
+    color: var(--ink);
+  }
+
+  .big-name::after {
+    content: '';
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .big-name i:nth-child(3),
+  .big-name i:nth-child(4) {
+    order: 2;
+    color: var(--cream);
+  }
+
+  .big-name i:nth-child(4)::after {
+    content: '.';
+  }
+
+  .story-caption.is-opening h1,
+  .story-caption.is-opening .story-body {
+    display: none;
+  }
+
+  .story-caption.is-opening .story-kicker {
+    color: var(--cream);
+  }
+
+  .story-intro {
+    display: block;
+    position: absolute;
+    left: 16px;
+    bottom: calc(var(--bar) + 22px);
+    z-index: 8;
+    max-width: min(250px, 64vw);
+    background: var(--cream);
+    border: 2.5px solid var(--ink);
+    padding: 8px 12px;
+    font: 15px/1.35 var(--text);
+    color: var(--ink);
+    transform: rotate(-2deg);
+  }
+
+  .scroll-hint {
+    bottom: calc(18px + var(--bar));
+  }
+
+  .line-counter {
+    bottom: calc(16px + var(--bar));
+    top: auto;
+    right: 16px;
+  }
+
+  .cheap-stamp {
+    left: 55%;
+    top: 58%;
+  }
+
+  .moon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .story-caption.is-opening .story-role {
+    position: absolute;
+    left: 0;
+    top: calc(28px + 1.6 * min(38vw, 19svh));
+    margin: 0;
+    color: var(--cream);
+  }
+}
+
+@media (max-width: 759px) and (max-height: 720px) {
+  .story-intro {
+    font-size: 13.5px;
+    max-width: 215px;
+    padding: 6px 10px;
+    bottom: calc(var(--bar) + 14px);
+  }
+}
+
+@media (max-width: 899px) {
+  .slip {
+    padding: 8px 12px;
+    font-size: 16px;
+  }
+
+  #night-slips {
+    gap: 8px;
+  }
+}
+
+/* phones on their side: the intro stays clear of the letters and the drawing */
+@media (min-width: 760px) and (max-height: 480px) {
+  .story-caption {
+    top: 64px;
+  }
+
+  .big-name {
+    font-size: 38vh;
+  }
+
+  .story-role:not(:empty) + .story-body {
+    max-width: 32vw;
+  }
+}
+
+/* upright tablets: the whole name stands above the character */
+@media (min-width: 760px) and (max-width: 1100px) and (orientation: portrait) {
+  .portrait {
+    height: min(60vh, 82vw);
+  }
+
+  .big-name {
+    bottom: calc(min(60vh, 82vw) - 7vw);
+  }
+}
+
+/* without motion the chapters are listed as text under the opening */
+@media (prefers-reduced-motion: reduce) {
+  .story {
+    height: auto;
+  }
+
+  .story-stage {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+
+  .story-text {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 36px 48px;
+    padding: 64px max(5vw, 16px);
+  }
+
+  .story-text h2 {
+    font-size: 26px;
+  }
+
+  .story-text p {
+    margin: 10px 0 0;
+  }
+
+  .story-text .scrawl {
+    font-size: 34px;
+  }
+}

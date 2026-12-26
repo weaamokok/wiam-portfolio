@@ -1,0 +1,160 @@
+/* WIAM.md, the page of notes. */
+
+.about {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.md-page {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--cream);
+  color: var(--ink);
+  padding: clamp(24px, 5vw, 64px);
+  position: relative;
+  transform: rotate(-0.6deg);
+  box-shadow: 10px 10px 0 var(--pink);
+}
+
+/* two pieces of tape */
+.md-page::before,
+.md-page::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  width: 110px;
+  height: 30px;
+}
+
+.md-page::before {
+  left: 12%;
+  background: rgba(201, 222, 58, 0.75);
+  transform: rotate(-4deg);
+}
+
+.md-page::after {
+  right: 12%;
+  background: rgba(232, 161, 157, 0.85);
+  transform: rotate(5deg);
+}
+
+.md-page h2 {
+  font-size: clamp(40px, 7vw, 80px);
+  letter-spacing: -0.03em;
+}
+
+.md-page h2 b {
+  color: var(--pink);
+}
+
+.md-page blockquote {
+  margin: 10px 0 30px;
+  padding: 0;
+  color: #4a4040;
+  font-size: 17px;
+}
+
+.md-page h3 {
+  font-size: 22px;
+  margin: 34px 0 10px;
+}
+
+.md-page h3 span {
+  color: var(--teal);
+  margin-right: 6px;
+}
+
+.md-page p {
+  font-size: 17px;
+  max-width: 40em;
+}
+
+.md-page li {
+  font-size: 17px;
+  max-width: 40em;
+  margin: 6px 0;
+}
+
+.md-page ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.md-page .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+
+.md-page .tags li {
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 13px;
+  font-size: 15px;
+}
+
+.md-page .tags li:nth-child(4n+1) {
+  background: var(--pink-light);
+}
+
+.md-page .tags li:nth-child(5n+3) {
+  background: var(--gold);
+}
+
+.margin-note {
+  font-size: 24px;
+  transform: rotate(-4deg);
+  display: inline-block;
+  margin-left: 10px;
+  font-family: var(--marker);
+  color: var(--pink-ink);
+}
+
+.signature {
+  font-size: 30px;
+  margin-top: 30px;
+  font-family: var(--marker);
+}
+
+/* lies over the end of the handoff before it, see website.css */
+#about.is-pinned {
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  z-index: 8;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  background: linear-gradient(transparent 100svh, var(--ink) 100svh);
+}
+
+#about.is-pinned .md-page::before,
+#about.is-pinned .md-page::after {
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.16s;
+}
+
+#about.is-pinned .md-page::after {
+  transition-delay: 0.09s;
+}
+
+#about.is-pinned .md-page:not(.is-taped)::before {
+  opacity: 0;
+  transform: translateY(-34px) rotate(-16deg) scale(1.3);
+}
+
+#about.is-pinned .md-page:not(.is-taped)::after {
+  opacity: 0;
+  transform: translateY(-34px) rotate(18deg) scale(1.3);
+}
+
+#about.is-pinned.is-solid {
+  background: var(--ink);
+}
+
+/* waits at its last line while the letter scene folds it, see hello.css */
+#about.is-held {
+  position: sticky;
+  z-index: 8;
+}

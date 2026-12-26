@@ -1,0 +1,191 @@
+/* Aiora on the web, and the card that turns into the next page. */
+
+.website-head {
+  margin-bottom: clamp(26px, 4vw, 48px);
+}
+
+.underlined {
+  position: relative;
+  display: inline-block;
+}
+
+.underlined svg {
+  position: absolute;
+  left: -4%;
+  bottom: -0.32em;
+  width: 108%;
+  height: 0.5em;
+  overflow: visible;
+}
+
+.website-grid {
+  display: grid;
+  gap: clamp(18px, 2.5vw, 32px);
+}
+
+.website-card {
+  text-decoration: none;
+  display: block;
+}
+
+.website-thumb {
+  border: 3px solid var(--ink);
+  overflow: hidden;
+  aspect-ratio: 4/3.4;
+  transition: transform 0.2s;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.website-card:nth-child(odd) .website-thumb {
+  transform: rotate(-1.2deg);
+}
+
+.website-card:nth-child(even) .website-thumb {
+  transform: rotate(1deg);
+}
+
+.website-card:hover .website-thumb {
+  transform: rotate(0) translateY(-4px);
+}
+
+.website-thumb svg {
+  width: 100%;
+  height: 100%;
+}
+
+.website-card h3 {
+  margin: 16px 0 4px;
+}
+
+.website-card p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.website-kind {
+  font-size: 22px;
+  font-family: var(--marker);
+  color: var(--pink-ink);
+}
+
+/* handoff: the card grows into the WIAM.md page.
+   .is-pinned is set by the script when the whole card fits on one screen */
+.website-stage {
+  position: relative;
+}
+
+.website-spread,
+.growing-page {
+  display: none;
+}
+
+#work.is-pinned {
+  height: 230vh;
+  height: 230svh;
+  padding-block: 0;
+}
+
+#work.is-pinned .website-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  margin-inline: calc(-1 * max(5vw, 16px));
+  padding-inline: max(5vw, 16px);
+}
+
+#work.is-pinned .website-stage > .wrap {
+  width: 100%;
+}
+
+#work.is-pinned .website-spread {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  clip-path: circle(0);
+}
+
+#work.is-pinned .growing-page {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--cream);
+  color: var(--ink);
+  border: 0 solid var(--ink);
+  overflow: hidden;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.growing-page svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400/340;
+}
+
+.growing-page h2 {
+  position: absolute;
+  left: clamp(24px, 5vw, 64px);
+  top: clamp(24px, 5vw, 64px);
+  font-size: clamp(40px, 7vw, 80px);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.growing-page h2 b {
+  color: var(--pink);
+}
+
+.website-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 2px solid currentColor;
+}
+
+@media (min-width: 760px) {
+  .website-card {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .website-card h3 {
+    font-size: clamp(24px, 2.6vw, 36px);
+    margin-top: 0;
+  }
+
+  .website-card p {
+    font-size: 18px;
+    max-width: 26em;
+  }
+}
+
+@media (min-width: 760px) and (max-width: 999px) {
+  .website-card {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+/* slides up over the end of the scene before it */
+@media (prefers-reduced-motion: no-preference) {
+  #work {
+    position: relative;
+    z-index: 7;
+    margin-top: -55svh;
+    min-height: 55svh;
+    background: var(--cream);
+    box-shadow: 0 -14px 0 var(--cream);
+  }
+}

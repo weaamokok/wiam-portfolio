@@ -1,0 +1,215 @@
+/* Colours, lettering and the few things every section shares. */
+
+:root {
+  color-scheme: light;
+
+  /* paper and ink */
+  --cream: #efe4cc;
+  --kraft: #e9dcbf;
+  --ink: #121010;
+  --soft: #4d4642;
+  --grid-line: rgba(18, 16, 16, 0.08);
+
+  /* colours; --pink-ink is the pink that stays readable as small text */
+  --pink: #be779c;
+  --pink-ink: #98496f;
+  --pink-light: #dba3c0;
+  --teal: #7fa5a2;
+  --gold: #d9a441;
+  --clay: #b46f6a;
+  --string-red: #cc2f24;
+
+  /* lettering */
+  --text: Rubik, system-ui, sans-serif;
+  --display: 'Archivo Black', Rubik, sans-serif;
+  --marker: 'Permanent Marker', cursive;
+  --code: ui-monospace, Menlo, monospace;
+
+  /* the height a phone browser's own bars take when they are showing */
+  --bar: calc(100lvh - 100svh);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  font: 17px/1.55 var(--text);
+  overflow-x: clip;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(36px, 5.2vw, 58px);
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+/* a normal section of the page, and its centred column */
+.band {
+  padding-block: clamp(36px, 6vw, 88px);
+  padding-inline: max(5vw, 16px);
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.hand {
+  font-weight: 700;
+  font-family: var(--marker);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  text-decoration: none;
+  border: 2.5px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s;
+  font: 500 15px var(--display);
+}
+
+.btn.dark {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* fades in the first time it is scrolled to */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* the square that follows a mouse */
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0;
+  transition: opacity 0.3s, width 0.2s, height 0.2s;
+  background: var(--pink);
+  transform-origin: center;
+}
+
+.cursor-dot.big {
+  width: 34px;
+  height: 34px;
+  opacity: 0.5;
+}
+
+/* paper grain over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100lvh;
+  pointer-events: none;
+  z-index: 60;
+  background: url(../img/grain.png);
+  opacity: 0.32;
+}
+
+@media (max-width: 759px) {
+  /* phones paint the grain on the page itself: a fixed layer would cover the browser's bars */
+  body::after {
+    display: none;
+  }
+
+  body > main,
+  body > footer {
+    background-image: url(../img/grain-phone.png);
+  }
+}
+
+@media (pointer: fine) {
+  .cursor-dot.on {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

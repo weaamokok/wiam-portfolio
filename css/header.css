@@ -1,0 +1,72 @@
+/* The name, the current section and "say hi". */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px max(4vw, 16px);
+  background: none;
+  pointer-events: none;
+  transition: transform 0.25s ease-out;
+}
+
+.site-header a,
+.site-header span {
+  pointer-events: auto;
+}
+
+.site-header .logo {
+  background: var(--cream);
+  color: var(--ink);
+  padding: 4px 12px;
+  border: 2.5px solid var(--ink);
+  font-family: var(--marker);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transform: rotate(-2deg);
+}
+
+.site-header .logo b {
+  color: var(--pink);
+}
+
+.site-header .section-name {
+  font-family: var(--marker);
+  font-size: 17px;
+  background: var(--cream);
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  opacity: 0.9;
+}
+
+.site-header .section-name:empty {
+  display: none;
+}
+
+.site-header .say-hi {
+  margin-left: auto;
+  background: var(--pink);
+  border: 2.5px solid var(--ink);
+  padding: 6px 16px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 14px;
+  transform: rotate(2deg);
+  color: var(--ink);
+}
+
+/* steps aside while you read down a normal section */
+.site-header.is-hidden:not(:focus-within) {
+  transform: translateY(-120%);
+}

@@ -1,0 +1,107 @@
+/* The small "Try a tiny mind dump" game. */
+
+.mind-dump {
+  margin-top: 34px;
+  border: 2.5px solid var(--ink);
+  padding: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+  background: var(--clay);
+  color: var(--cream);
+}
+
+.mind-dump h3 {
+  font-family: var(--marker);
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.mind-dump > p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: #f4ecdc;
+}
+
+.mind-dump-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 14px;
+  min-height: 60px;
+}
+
+.note {
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 12px;
+  font-size: 15px;
+  transition: transform 0.45s, opacity 0.45s;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.note:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.note:nth-child(even) {
+  transform: rotate(1.2deg);
+  background: var(--kraft);
+}
+
+/* the two ways a note leaves */
+.note.let-go {
+  transform: translateY(-60px) rotate(-12deg) scale(0.8);
+  opacity: 0;
+}
+
+.note.kept {
+  background: var(--gold);
+}
+
+.note div {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.note button {
+  font: 500 14px var(--text);
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.note button.let {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.tally {
+  margin-top: 14px;
+  font-family: var(--marker);
+  font-size: 24px;
+}
+
+.tally button {
+  font: 500 15px var(--text);
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+@media (min-width: 900px) {
+  .mind-dump {
+    margin-top: 0;
+  }
+}

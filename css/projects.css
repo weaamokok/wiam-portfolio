@@ -1,0 +1,159 @@
+/* More work: the north star becomes a constellation of projects. */
+
+.projects {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  color: var(--cream);
+}
+
+.projects .project-card,
+.projects .project-star {
+  pointer-events: auto;
+}
+
+.projects-caption {
+  position: absolute;
+  z-index: 3;
+  left: max(5vw, 16px);
+  top: clamp(70px, 12vh, 120px);
+  max-width: min(30em, 90vw);
+}
+
+.projects-caption small {
+  display: block;
+  font-family: var(--marker);
+  font-size: 24px;
+  color: var(--pink-light);
+  margin-bottom: 6px;
+}
+
+.projects-caption h2 {
+  font-size: clamp(26px, 3.2vw, 46px);
+  line-height: 1.05;
+  margin: 0 0 0.4em;
+}
+
+.projects-caption p {
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.5;
+  color: #d8ccb4;
+}
+
+.constellation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  overflow: visible;
+}
+
+/* one star per project; tapping it opens the card */
+.project-star {
+  cursor: pointer;
+}
+
+.project-star text {
+  font-family: var(--marker);
+  font-size: 17px;
+  fill: var(--cream);
+  paint-order: stroke;
+  stroke: var(--ink);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+
+.project-star .year {
+  font-family: var(--text);
+  font-size: 12px;
+  fill: var(--pink-light);
+}
+
+.project-star:hover path,
+.project-star:focus path {
+  fill: var(--gold);
+}
+
+.project-star:focus {
+  outline: none;
+}
+
+.project-star:focus-visible path {
+  stroke: var(--pink-light);
+  stroke-width: 0.25;
+}
+
+.project-card {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: clamp(20px, 6vh, 60px);
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: min(380px, 88vw);
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--pink);
+  padding: 18px 20px;
+  clip-path: polygon(0 2%, 40% 0, 100% 3%, 99% 100%, 60% 97%, 1% 100%);
+}
+
+.project-card small {
+  font-family: var(--marker);
+  font-size: 20px;
+  color: var(--pink-ink);
+}
+
+.project-card h3 {
+  font-size: 26px;
+  margin: 2px 0 6px;
+}
+
+.project-card p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.project-card a {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.project-close {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+#star-string {
+  stroke: var(--string-red);
+}
+
+@media (max-width: 759px) {
+  .project-star .year {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 900px) {
+  .projects-caption p {
+    max-width: min(28em, 28vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+  }
+}

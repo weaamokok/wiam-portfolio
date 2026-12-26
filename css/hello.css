@@ -1,0 +1,233 @@
+/* Say hello, the letter and the footer. */
+
+.hello {
+  position: relative;
+  color: var(--cream);
+  text-align: center;
+  background: var(--pink);
+}
+
+.hello .wrap > h2 {
+  font-size: clamp(38px, 6vw, 72px);
+  color: var(--ink);
+}
+
+.hello .wrap > p {
+  margin: 16px auto 28px;
+  max-width: 32em;
+  color: var(--ink);
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mail span {
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+.socials a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 2px solid currentColor;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.open-tag {
+  display: inline-block;
+  font-family: var(--marker);
+  font-size: clamp(18px, 2vw, 24px);
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 6px 14px;
+  transform: rotate(-3deg);
+  margin-bottom: 14px;
+}
+
+/* what "say hi" links to: the end of the scene, where everything has arrived */
+#contact {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(100%, 100vh);
+  height: min(100%, 100svh);
+  pointer-events: none;
+}
+
+/* the letter, sealed */
+.envelope {
+  position: relative;
+  width: clamp(150px, min(25vw, 34vh), 300px);
+  aspect-ratio: 3/2;
+  margin: 0 auto clamp(20px, 4vh, 40px);
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-3deg);
+}
+
+.envelope svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+#envelope-flap {
+  fill: #e2d3b4;
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 22%;
+  aspect-ratio: 1;
+  margin: -11% 0 0 -11%;
+  border-radius: 47% 53% 50% 50%/52% 48% 52% 48%;
+  background: var(--string-red);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  font: clamp(16px, 2vw, 26px)/1 var(--marker);
+  transform: rotate(-8deg);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.12s;
+}
+
+.envelope:not(.is-sealed) .seal {
+  opacity: 0;
+  transform: rotate(20deg) scale(2);
+}
+
+/* the scene: the page of notes folds into the letter.
+   .is-pinned is set by the script when everything fits on one screen */
+.letter-spread,
+.letter-string,
+.folding-page {
+  display: none;
+}
+
+#hello.is-pinned {
+  margin-bottom: calc(-1 * var(--foot));
+  height: 260vh;
+  height: 260lvh;
+  margin-top: -100vh;
+  margin-top: -100lvh;
+  padding-block: 0;
+  z-index: 9;
+  background: none;
+  pointer-events: none;
+}
+
+#hello.is-pinned .letter-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  margin-inline: calc(-1 * max(5vw, 16px));
+}
+
+#hello.is-pinned .letter-stage > .wrap {
+  position: relative;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 max(5vw, 16px) var(--foot);
+}
+
+#hello.is-pinned .letter-stage > .wrap > * {
+  flex: none;
+}
+
+#hello.is-pinned .letter-spread {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--pink);
+  clip-path: circle(0);
+}
+
+#hello.is-pinned .letter-string {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.letter-string path {
+  fill: none;
+  stroke: var(--string-red);
+  stroke-width: 5;
+}
+
+#hello.is-pinned .folding-page {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  text-align: left;
+  background: var(--cream);
+  border: 0 solid var(--ink);
+  visibility: hidden;
+  will-change: transform;
+}
+
+.folding-page .md-page {
+  margin: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* slides over the foot of the scene */
+footer {
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 14px;
+  padding: 22px max(5vw, 16px);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: relative;
+  z-index: 10;
+  align-items: baseline;
+}
+
+footer .hand {
+  font-size: 22px;
+  line-height: 1.2;
+}
